@@ -1,0 +1,69 @@
+# ============================================================
+# Multi-Task Perception Network — Configuration
+# ============================================================
+# Modify these settings or create new YAML files for experiments.
+# Usage: python train.py --config configs/default.yaml
+
+# --- Model ---
+model:
+  backbone: "resnet18"          # Options: resnet18, resnet34, resnet50
+  pretrained: true              # Use ImageNet-pretrained backbone
+  decoder_channels: [256, 128, 64]  # Decoder upsampling channel sizes
+
+  tasks:
+    segmentation:
+      enabled: true
+      num_classes: 13           # NYUv2 13-class segmentation
+    depth:
+      enabled: true
+    normals:
+      enabled: true
+
+# --- Loss ---
+loss:
+  weighting: "uncertainty"      # Options: "fixed", "uncertainty" (Kendall et al.)
+  fixed_weights:
+    segmentation: 1.0
+    depth: 1.0
+    normals: 1.0
+
+# --- Data ---
+data:
+  dataset: "nyuv2"              # Options: "nyuv2", "synthetic"
+  root: "./data/nyuv2"
+  image_size: [288, 384]        # [H, W] — NYUv2 standard crop
+  num_workers: 4
+  pin_memory: true
+
+# --- Training ---
+training:
+  batch_size: 8
+  epochs: 100
+  optimizer: "adam"
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  scheduler: "cosine"           # Options: "cosine", "step", "none"
+  step_lr_decay: 0.5
+  step_lr_every: 30
+  gradient_clip: 1.0
+
+  # Checkpointing
+  save_every: 10                # Save checkpoint every N epochs
+  checkpoint_dir: "./checkpoints"
+  resume: null                  # Path to checkpoint to resume from
+
+# --- Evaluation ---
+evaluation:
+  batch_size: 8
+  visualize: true
+  num_vis_samples: 8            # Number of samples to visualize
+
+# --- Logging ---
+logging:
+  tensorboard: true
+  log_dir: "./runs"
+  print_every: 50               # Print stats every N batches
+
+# --- Device ---
+device: "auto"                  # Options: "auto", "cuda", "cpu"
+seed: 42

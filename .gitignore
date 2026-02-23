@@ -1,0 +1,35 @@
+# Data
+data/
+*.npy
+*.h5
+*.hdf5
+
+# Checkpoints & outputs
+checkpoints/
+runs/
+eval_output/
+demo_output/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
